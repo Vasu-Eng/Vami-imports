@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vamiimports — B2B Product Catalogue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ab82374daad6ca2d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#153D32',
+        'warm-ivory': '#F8F6EF',
+        'muted-gold': '#C6A66B',
+        'charcoal': '#252A27',
+        'white': '#FFFFFF',
+        'primary': '#153D32',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF3EE',
+        'on-primary-container': '#153D32',
+        'secondary': '#C6A66B',
+        'on-secondary': '#261900',
+        'secondary-container': '#FFEFD7',
+        'on-secondary-container': '#261900',
+        'surface': '#F8F6EF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EDF2ED',
+        'surface-container': '#DFE4DF',
+        'on-surface': '#252A27',
+        'on-surface-variant': '#5A605C',
+        'outline': '#737874',
+        'outline-variant': '#DFE4DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'card-hover': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Navigation Shell -->
+    <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <a href="../home/Home.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg class="w-8 h-8 text-primary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="29" height="29" rx="2" stroke="currentColor" stroke-width="1.5"></rect>
+            <path d="M9 10L16 22L23 10" stroke="#C6A66B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9" r="1.5" fill="#C6A66B"></circle>
+          </svg>
+          <span class="font-display text-title-lg tracking-wider font-semibold text-primary" data-design-text-token="title-lg">VAMIIMPORTS</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../about-us/AboutUs.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">About Us</a>
+          <a href="../products/Products.html" class="font-label text-label-lg text-primary border-b-2 border-secondary pb-1" data-design-text-token="label-lg">Products</a>
+          <a href="../global-sourcing/GlobalSourcing.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Global Sourcing</a>
+          <a href="../contact-us/ContactUs.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="../contact-us/ContactUs.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm bg-secondary text-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary whitespace-nowrap">
+            <span data-design-text-token="label-lg">Partner With Us</span>
+          </a>
+
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-title-lg">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-outline-variant bg-surface-container-lowest px-4 py-4">
+        <nav class="flex flex-col gap-3" aria-label="Mobile Navigation">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 pl-3" data-design-text-token="label-lg">Home</a>
+          <a href="../about-us/AboutUs.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 pl-3" data-design-text-token="label-lg">About Us</a>
+          <a href="../products/Products.html" class="font-label text-label-lg text-primary py-2 border-l-2 border-secondary pl-3" data-design-text-token="label-lg">Products</a>
+          <a href="../global-sourcing/GlobalSourcing.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 pl-3" data-design-text-token="label-lg">Global Sourcing</a>
+          <a href="../contact-us/ContactUs.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 pl-3" data-design-text-token="label-lg">Contact</a>
+          <a href="../contact-us/ContactUs.html" class="mt-2 inline-flex items-center justify-center px-5 py-3 rounded-sm bg-secondary text-on-secondary font-label text-label-lg" data-design-text-token="label-lg">Partner With Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Catalogue Header -->
+      <section class="py-14 md:py-20 bg-surface border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-px bg-secondary" aria-hidden="true"></span>
+              <span class="font-label text-label-md uppercase tracking-widest text-primary" data-design-text-token="label-md">B2B Trade Catalogue</span>
+            </div>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              International Product Portfolio
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Explore our wholesale and commercial food &amp; beverage lines. Select any category below to filter and submit a trade specification inquiry.
+            </p>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="mt-10 flex flex-wrap items-center gap-2" role="tablist" aria-label="Product Categories">
+            <button type="button" data-filter="all" class="filter-tab px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">All Categories</button>
+            <button type="button" data-filter="food-grocery" class="filter-tab px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">Food &amp; Grocery</button>
+            <button type="button" data-filter="beverages" class="filter-tab px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">Beverages</button>
+            <button type="button" data-filter="functional" class="filter-tab px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">Functional Food Ingredients</button>
+            <button type="button" data-filter="processed" class="filter-tab px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">Processed Food</button>
+            <button type="button" data-filter="specialty" class="filter-tab px-4 py-2 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">Specialty Ingredients</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Grid -->
+      <section class="py-14 md:py-20 bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+
+            <!-- Product 1: Food & Grocery -->
+            <article data-category="food-grocery" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card flex flex-col justify-between bg-surface-container-lowest border border-outline-variant rounded overflow-hidden transition-shadow duration-card-hover hover:shadow-md">
+              <div>
+                <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxTMK1evd9xjD4ntPW6chEyy0M6_fOcf5jzx6YJCLqCayhc4fPtBpDVkqJdvSUGxTKM_FJR1Nl7cbeVGOCF58QrVGph5AOUFPrzjo31g8xRb61-QOJDeNloXqMgCweZawwjdIk6SZLVCNvcuySuqZUDbCZ3eyuHXCjFa4l36HEjL3qOYoBWUKOVhJhiQpws1-anDuNC5K5g17nkOQkJCpltJaZQsZsNJYdt-8m2YQ7WKKp_zKY4rykTg" alt="Cold-Pressed Extra Virgin Olive Oil" class="w-full h-full object-cover" data-stitch-original-src="60f91e60e25f6714===../../images/prod_olive_oil.jpg">
+                </div>
+                <div class="p-6 flex flex-col gap-3">
+                  <header class="flex flex-col gap-1">
+                    <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Food &amp; Grocery · Origin: [Mediterranean Region]</span>
+                    <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Extra Virgin Olive Oil</h2>
+                  </header>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    First-harvest cold-pressed olive oil available in retail glass, foodservice tins, and bulk IBC formats.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-3 border-t border-outline-variant/60">
+                <a href="../contact-us/ContactUs.html" class="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors" data-design-text-token="label-lg">Submit Product Inquiry</a>
+              </footer>
+            </article>
+
+            <!-- Product 2: Beverages -->
+            <article data-category="beverages" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card flex flex-col justify-between bg-surface-container-lowest border border-outline-variant rounded overflow-hidden transition-shadow duration-card-hover hover:shadow-md">
+              <div>
+                <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAv3HJgt_X3HTOVsmQafLk_byyQZVNNP3_XoQiuUZ--lXkSds27zkCnZcr7S8pX2tLhDlAUgM8OfDbJLAnK_IB751k3nX4rXncbpj0j2G4vPUvlFRlj3KtFAyNBoYPkXcFbxOsjCA-sdOq5IZe58j3uRWqTEdvZ2Vgi97AFBv6amM3XhXT6mxbmcfGgs78VU9h3sMv-p-OWuJMeHZkxiIbBePo4qqZrc7HH0-1kb0eXnCNRk1eHHwhX5jH4SmsTAT5UEFgg" alt="Single-Origin Arabica Coffee Beans" class="w-full h-full object-cover" data-stitch-original-src="0e50b7ba75eee62e===../../images/prod_single_origin_coffee.jpg">
+                </div>
+                <div class="p-6 flex flex-col gap-3">
+                  <header class="flex flex-col gap-1">
+                    <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Beverages · Origin: [Highland Origin]</span>
+                    <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Single-Origin Arabica Coffee</h2>
+                  </header>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Whole-bean green and roasted specialty lots graded for hospitality groups, roasteries, and retail distribution.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-3 border-t border-outline-variant/60">
+                <a href="../contact-us/ContactUs.html" class="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors" data-design-text-token="label-lg">Submit Product Inquiry</a>
+              </footer>
+            </article>
+
+            <!-- Product 3: Functional Food Ingredients -->
+            <article data-category="functional" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card flex flex-col justify-between bg-surface-container-lowest border border-outline-variant rounded overflow-hidden transition-shadow duration-card-hover hover:shadow-md">
+              <div>
+                <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdzt7CzEGjWJQX09iQegDHo7Dey12oBHgZIWuWCuirsD0MkPyPrCTdS6r2Oy-1pv34wJvkVnKh0_toCgBR-ALb1CvwCIRq7RQVqX8HffJhAPzTS-Mh_XEioHe3JrYHHR9imSqviwFjBslsZZg9yuMV6ScSDrsu4PxxIFh47DNWJE0IeYK4hywnWT-Cc5-gfBerm5ebbxqKsF-bniHk7kzHpMFodf6KznAjTD13sKvT54wkH1y1qJiF12WYGIFg" alt="Ceremonial Matcha &amp; Botanical Extracts" class="w-full h-full object-cover" data-stitch-original-src="24bf5c644b46a129===../../images/prod_matcha_extract.jpg">
+                </div>
+                <div class="p-6 flex flex-col gap-3">
+                  <header class="flex flex-col gap-1">
+                    <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Functional Ingredients · Origin: [East Asia]</span>
+                    <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Ceremonial Matcha &amp; Botanicals</h2>
+                  </header>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Shade-grown stone-milled tea powders and standardized botanical extracts for functional beverage and FMCG brands.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-3 border-t border-outline-variant/60">
+                <a href="../contact-us/ContactUs.html" class="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors" data-design-text-token="label-lg">Submit Product Inquiry</a>
+              </footer>
+            </article>
+
+            <!-- Product 4: Processed Food -->
+            <article data-category="processed" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card flex flex-col justify-between bg-surface-container-lowest border border-outline-variant rounded overflow-hidden transition-shadow duration-card-hover hover:shadow-md">
+              <div>
+                <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCbMU8HNJ3BEcp6Ql6mw100En3clNqsI537rRxQl0MAvorp1M0uLUG14ytkA1ekxxLHwc6emi1YQmsn7jLFRGDlhAn1b-sH44-A4qCzLm2Tz38OjqcYjwUhwM57oh-xrPI-K9RzH3dTi1aT0pLZZ-AAage28fNaBBZUiHSujOVgIy2fentEh2Xjt8Tin8bvJV3OE7pGLFnGgf5HktbQtV76VT6sbaELZlRGXHKdw5JeJd2L3YM1ryd-Qyrfy9OvwOycg" alt="Preserved Mediterranean Olives and Antipasti" class="w-full h-full object-cover" data-stitch-original-src="8cdf259e19a782c7===../../images/cat_specialty_processed.jpg">
+                </div>
+                <div class="p-6 flex flex-col gap-3">
+                  <header class="flex flex-col gap-1">
+                    <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Processed Food · Origin: [Origin Region]</span>
+                    <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Preserved Olives &amp; Antipasti</h2>
+                  </header>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Brined table olives, sun-dried tomatoes, and marinated vegetables packed in foodservice jars and pouches.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-3 border-t border-outline-variant/60">
+                <a href="../contact-us/ContactUs.html" class="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors" data-design-text-token="label-lg">Submit Product Inquiry</a>
+              </footer>
+            </article>
+
+            <!-- Product 5: Specialty Ingredients -->
+            <article data-category="specialty" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card flex flex-col justify-between bg-surface-container-lowest border border-outline-variant rounded overflow-hidden transition-shadow duration-card-hover hover:shadow-md">
+              <div>
+                <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-WHkjeFEn8MHqSFtM0Pt1DEKvbAjMP_jXpwCIAkw4ZEKyZp39qntw5p8ps1M6oTttOFRbBuITcvksksfJ1zx5JC3NRymS8QmTS3c7C94G0E96yHGNzOec8VBrCkOvuiIbhoK1kkFP156HFF_btIJjdcKQ91ZpfFZ8vAwZC0OKcju3lg5ez6Xpf7__qFSbdHHeaBXBvkIXSqGIToIGPNIVzk-7HRVRE2iNgbBV9yfhXdh_TOv-K1HX-wEB4W2eivo" alt="Black Truffle &amp; Gourmet Infusions" class="w-full h-full object-cover" data-stitch-original-src="0633acd8afb8ad35===../../images/prod_truffle_preserve.jpg">
+                </div>
+                <div class="p-6 flex flex-col gap-3">
+                  <header class="flex flex-col gap-1">
+                    <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Specialty Ingredients · Origin: [European Origin]</span>
+                    <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Black Truffle Condiments</h2>
+                  </header>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Preserved truffle preparations and concentrated culinary pastes tailored for fine dining and specialty retail.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-3 border-t border-outline-variant/60">
+                <a href="../contact-us/ContactUs.html" class="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors" data-design-text-token="label-lg">Submit Product Inquiry</a>
+              </footer>
+            </article>
+
+            <!-- Product 6: Food & Grocery / Bulk -->
+            <article data-category="food-grocery" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card flex flex-col justify-between bg-surface-container-lowest border border-outline-variant rounded overflow-hidden transition-shadow duration-card-hover hover:shadow-md">
+              <div>
+                <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgklQL8VE94jIdVguKZH8K_1Q_YWJAILOzgQ1lEwx00MwmWQdsME5IGcz7FYYiH0GXZUOHabwChHKST0T9nKEEjposJEQBd7x7S_9-_sCjaQ3YLle8ddXZTwcjo3DNfLnmygEheuaTWK02oG79q8W--U-6OttuGugY36rEmFi68BGUF5eaAlap8hcwEmudRdCSZYVMM_4_mwSwmRn0ywnkXXUv47tagIahex7kX96NyiogKVIri-od-EuHIoRUgw" alt="Organic Quinoa, Cacao &amp; Tree Nuts" class="w-full h-full object-cover" data-stitch-original-src="f0177181920be2ea===../../images/cat_bulk_ingredients.jpg">
+                </div>
+                <div class="p-6 flex flex-col gap-3">
+                  <header class="flex flex-col gap-1">
+                    <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Food &amp; Grocery · Origin: [Origin Region]</span>
+                    <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Heirloom Grains, Cacao &amp; Nuts</h2>
+                  </header>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Cleaned, export-graded quinoa, raw cacao nibs, and whole tree nuts supplied in 25kg commercial sacks.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-3 border-t border-outline-variant/60">
+                <a href="../contact-us/ContactUs.html" class="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors" data-design-text-token="label-lg">Submit Product Inquiry</a>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Corporate Footer -->
+    <footer class="bg-primary text-on-primary border-t-2 border-secondary">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div class="flex flex-col gap-4">
+            <span class="font-display text-title-lg tracking-wider font-semibold text-on-primary" data-design-text-token="title-lg">VAMIIMPORTS</span>
+            <p class="font-body text-body-sm text-on-primary/80 text-pretty" data-design-text-token="body-sm">
+              International food and beverage import, sourcing, and B2B distribution partner serving wholesalers, retailers, hospitality, and FMCG brands.
+            </p>
+          </div>
+          <div class="flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase tracking-widest text-secondary" data-design-text-token="label-md">Navigation</span>
+            <ul class="flex flex-col gap-2">
+              <li><a href="../home/Home.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Home</a></li>
+              <li><a href="../about-us/AboutUs.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">About Us</a></li>
+              <li><a href="../products/Products.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Products</a></li>
+              <li><a href="../global-sourcing/GlobalSourcing.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Global Sourcing</a></li>
+              <li><a href="../contact-us/ContactUs.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase tracking-widest text-secondary" data-design-text-token="label-md">Product Divisions</span>
+            <ul class="flex flex-col gap-2">
+              <li><a href="../products/Products.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Food &amp; Grocery</a></li>
+              <li><a href="../products/Products.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Beverages</a></li>
+              <li><a href="../products/Products.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Functional Food Ingredients</a></li>
+              <li><a href="../products/Products.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Processed Food</a></li>
+              <li><a href="../products/Products.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Specialty Ingredients</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase tracking-widest text-secondary" data-design-text-token="label-md">Trade Desk</span>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-on-primary/85">
+              <li data-design-text-token="body-sm">[Global Headquarters Address]</li>
+              <li data-design-text-token="body-sm">[trade@vamiimports-placeholder.com]</li>
+              <li data-design-text-token="body-sm">[+00 (0) 000 000 000]</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-12 pt-6 border-t border-on-primary/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span class="font-body text-body-sm text-on-primary/70" data-design-text-token="body-sm">© 2026 Vamiimports. All rights reserved.</span>
+          <span class="font-body text-body-sm text-on-primary/70" data-design-text-token="body-sm">B2B Import &amp; International Food Trading</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          const isHidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      const tabs = document.querySelectorAll('.filter-tab');
+      const cards = document.querySelectorAll('.product-card');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('border', 'border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+          });
+          tab.classList.remove('border', 'border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+          tab.classList.add('bg-primary', 'text-on-primary');
+
+          cards.forEach(function (card) {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

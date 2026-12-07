@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-forest-green: #153D32;
+  --color-warm-ivory: #F8F6EF;
+  --color-muted-gold: #C6A66B;
+  --color-charcoal: #252A27;
+
+  --color-primary: #153D32;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #EBF3EE;
+  --color-on-primary-container: #153D32;
+
+  --color-secondary: #C6A66B;
+  --color-on-secondary: #261900;
+  --color-secondary-container: #FFEFD7;
+  --color-on-secondary-container: #261900;
+
+  --color-surface: #F8F6EF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #EDF2ED;
+  --color-surface-container: #DFE4DF;
+  --color-on-surface: #252A27;
+  --color-on-surface-variant: #5A605C;
+
+  --color-outline: #737874;
+  --color-outline-variant: #DFE4DF;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-headline: "Playfair Display", Georgia, serif;
+  --font-title: "Manrope", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-label: "Manrope", system-ui, sans-serif;
+}
+
+@layer utilities {
+  .text-display-lg {
+    font-size: 3.75rem;
+    line-height: 4.25rem;
+    letter-spacing: -0.0625rem;
+    font-weight: 600;
+  }
+  .text-display-lg-mobile {
+    font-size: 2rem;
+    line-height: 2.5rem;
+    letter-spacing: -0.03125rem;
+    font-weight: 600;
+  }
+  .text-display-md {
+    font-size: 2.75rem;
+    line-height: 3.25rem;
+    letter-spacing: -0.03125rem;
+    font-weight: 600;
+  }
+  .text-display-md-mobile {
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+    letter-spacing: -0.015625rem;
+    font-weight: 600;
+  }
+  .text-headline-lg {
+    font-size: 2.25rem;
+    line-height: 2.75rem;
+    letter-spacing: -0.015625rem;
+    font-weight: 600;
+  }
+  .text-headline-lg-mobile {
+    font-size: 1.625rem;
+    line-height: 2.125rem;
+    letter-spacing: 0rem;
+    font-weight: 600;
+  }
+  .text-headline-md {
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+    letter-spacing: 0rem;
+    font-weight: 500;
+  }
+  .text-headline-sm {
+    font-size: 1.375rem;
+    line-height: 1.875rem;
+    letter-spacing: 0rem;
+    font-weight: 500;
+  }
+  .text-title-lg {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    letter-spacing: 0rem;
+    font-weight: 600;
+  }
+  .text-title-md {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    letter-spacing: 0.00625rem;
+    font-weight: 600;
+  }
+  .text-body-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    letter-spacing: 0rem;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 0.9375rem;
+    line-height: 1.5rem;
+    letter-spacing: 0.00625rem;
+    font-weight: 400;
+  }
+  .text-body-sm {
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.009375rem;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.03125rem;
+    font-weight: 600;
+  }
+  .text-label-md {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.046875rem;
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

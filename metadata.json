@@ -1,0 +1,6 @@
+{
+  "name": "Vamiimports",
+  "description": "International food and beverage sourcing, imports, and B2B distribution platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

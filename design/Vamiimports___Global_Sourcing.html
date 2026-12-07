@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vamiimports — Global Sourcing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ab82374daad6ca2d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#153D32',
+        'warm-ivory': '#F8F6EF',
+        'muted-gold': '#C6A66B',
+        'charcoal': '#252A27',
+        'white': '#FFFFFF',
+        'primary': '#153D32',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF3EE',
+        'on-primary-container': '#153D32',
+        'secondary': '#C6A66B',
+        'on-secondary': '#261900',
+        'secondary-container': '#FFEFD7',
+        'on-secondary-container': '#261900',
+        'surface': '#F8F6EF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EDF2ED',
+        'surface-container': '#DFE4DF',
+        'on-surface': '#252A27',
+        'on-surface-variant': '#5A605C',
+        'outline': '#737874',
+        'outline-variant': '#DFE4DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'card-hover': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Navigation Shell -->
+    <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <a href="../home/Home.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg class="w-8 h-8 text-primary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="29" height="29" rx="2" stroke="currentColor" stroke-width="1.5"></rect>
+            <path d="M9 10L16 22L23 10" stroke="#C6A66B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9" r="1.5" fill="#C6A66B"></circle>
+          </svg>
+          <span class="font-display text-title-lg tracking-wider font-semibold text-primary" data-design-text-token="title-lg">VAMIIMPORTS</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../about-us/AboutUs.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">About Us</a>
+          <a href="../products/Products.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Products</a>
+          <a href="../global-sourcing/GlobalSourcing.html" class="font-label text-label-lg text-primary border-b-2 border-secondary pb-1" data-design-text-token="label-lg">Global Sourcing</a>
+          <a href="../contact-us/ContactUs.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="../contact-us/ContactUs.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm bg-secondary text-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary whitespace-nowrap">
+            <span data-design-text-token="label-lg">Partner With Us</span>
+          </a>
+
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-title-lg">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-outline-variant bg-surface-container-lowest px-4 py-4">
+        <nav class="flex flex-col gap-3" aria-label="Mobile Navigation">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 pl-3" data-design-text-token="label-lg">Home</a>
+          <a href="../about-us/AboutUs.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 pl-3" data-design-text-token="label-lg">About Us</a>
+          <a href="../products/Products.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 pl-3" data-design-text-token="label-lg">Products</a>
+          <a href="../global-sourcing/GlobalSourcing.html" class="font-label text-label-lg text-primary py-2 border-l-2 border-secondary pl-3" data-design-text-token="label-lg">Global Sourcing</a>
+          <a href="../contact-us/ContactUs.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 pl-3" data-design-text-token="label-lg">Contact</a>
+          <a href="../contact-us/ContactUs.html" class="mt-2 inline-flex items-center justify-center px-5 py-3 rounded-sm bg-secondary text-on-secondary font-label text-label-lg" data-design-text-token="label-lg">Partner With Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Global Sourcing Hero Banner -->
+      <section class="relative bg-primary text-on-primary overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDF37nv-lhcFc8-eSf51AB1MdMHswyiYaAhihrW3X7Cdv5Kbal6qJIg1isPBnf8gdCcUP_LEe82gNbYuex_babEkb2muW3mXAayW7jDO2hoIdG03gnuRI2EhItShMYfUxviqGgmGnz76vQt0rWdQjvpaD-uq6f2Xc0QhDEXnWjICybT5cvn26ExYBcL9tWIfE2M_X0ciqbOxvXSPV-gTsu2uKQs6SUZxF4-EcxndO9YSKWSnpGT9e754ecpeUrDe1o" alt="International maritime container port at golden hour" class="absolute inset-0 w-full h-full object-cover opacity-55" data-stitch-original-src="ff7aaca9a3218e43===../../images/global_logistics_port.jpg">
+        <div class="absolute inset-0 bg-primary/80 md:bg-transparent md:bg-gradient-to-r md:from-primary md:via-primary/95 md:to-primary/65" aria-hidden="true"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+          <div class="max-w-2xl flex flex-col gap-5">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-px bg-secondary" aria-hidden="true"></span>
+              <span class="font-label text-label-md uppercase tracking-widest text-on-primary" data-design-text-token="label-md">International Trade Operations</span>
+            </div>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-primary text-balance" data-design-text-token="display-lg">
+              Global Sourcing &amp; Supply Chain Precision.
+            </h1>
+            <p class="font-body text-body-lg text-on-primary/90 text-pretty" data-design-text-token="body-lg">
+              From direct origin procurement to port clearance and regional distribution, Vamiimports manages every link of the international food and beverage supply chain.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Five Core Capabilities -->
+      <section class="py-16 md:py-24 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 items-stretch">
+
+            <div class="lg:col-span-3 p-8 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-4">
+              <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">handshake</span>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Global Supplier Partnerships</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Long-term alliances with established agricultural cooperatives, specialty food artisans, and certified beverage manufacturers across key producing regions.
+              </p>
+            </div>
+
+            <div class="lg:col-span-3 p-8 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-4">
+              <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">travel_explore</span>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">International Procurement</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Strategic commodity and finished-goods purchasing aligned with harvest calendars, contract pricing stability, and destination market specifications.
+              </p>
+            </div>
+
+            <div class="lg:col-span-2 p-8 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-4">
+              <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">directions_boat</span>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Import &amp; Logistics Capabilities</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Coordinated ocean, air, and overland freight with customs brokerage and temperature-controlled transit management.
+              </p>
+            </div>
+
+            <div class="lg:col-span-2 p-8 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-4">
+              <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">science</span>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Product Quality Assurance</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Pre-shipment sampling, batch documentation verification, and labeling compliance checks tailored to local food regulations.
+              </p>
+            </div>
+
+            <div class="lg:col-span-2 p-8 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-4">
+              <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">hub</span>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Supply Chain Management</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                End-to-end inventory forecasting, buffer stock coordination, and scheduled B2B replenishment for commercial partners.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Quality Assurance Showcase -->
+      <section class="py-16 md:py-24 bg-surface-container-low border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6">
+              <div class="rounded overflow-hidden border border-outline-variant bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1LB06CmZnmfFERlKHc9brSqvfx-EN6IbDD2lFSYjkECnrm7-JWfuanas31lKmtbjpShxxQrC4CmGOynVKUOkhRrIplFGMw6O_89uORY8g6bOmwa9Pb5mdSDUyQvSzMmPuG762auO7TO3S5mqmGry4ZKvLa3stzU0dUFoxru-DwO6EBE60cc-RLp45Jt9Ll3D7a2CHrkR4Z2LfmZEevPYGNszMaM_yQjvKgSX7nZcF1wEHRtLCNpLGhyNVIhIOKQA" alt="Product quality inspection and botanical sampling" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="6734373566883ed8===../../images/quality_assurance_lab.jpg">
+              </div>
+            </div>
+            <div class="lg:col-span-6 flex flex-col gap-5">
+              <span class="font-label text-label-md uppercase tracking-widest text-primary" data-design-text-token="label-md">Compliance &amp; Traceability</span>
+              <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                Structured Oversight from Origin to Destination
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Every commercial shipment is supported by complete export documentation, phytosanitary and origin records where applicable, and clear batch-level traceability.
+              </p>
+              <div class="pt-2">
+                <a href="../contact-us/ContactUs.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-charcoal transition-colors" data-design-text-token="label-lg">Discuss Sourcing Requirements</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Corporate Footer -->
+    <footer class="bg-primary text-on-primary border-t-2 border-secondary">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div class="flex flex-col gap-4">
+            <span class="font-display text-title-lg tracking-wider font-semibold text-on-primary" data-design-text-token="title-lg">VAMIIMPORTS</span>
+            <p class="font-body text-body-sm text-on-primary/80 text-pretty" data-design-text-token="body-sm">
+              International food and beverage import, sourcing, and B2B distribution partner serving wholesalers, retailers, hospitality, and FMCG brands.
+            </p>
+          </div>
+          <div class="flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase tracking-widest text-secondary" data-design-text-token="label-md">Navigation</span>
+            <ul class="flex flex-col gap-2">
+              <li><a href="../home/Home.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Home</a></li>
+              <li><a href="../about-us/AboutUs.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">About Us</a></li>
+              <li><a href="../products/Products.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Products</a></li>
+              <li><a href="../global-sourcing/GlobalSourcing.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Global Sourcing</a></li>
+              <li><a href="../contact-us/ContactUs.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase tracking-widest text-secondary" data-design-text-token="label-md">Product Divisions</span>
+            <ul class="flex flex-col gap-2">
+              <li><a href="../products/Products.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Food &amp; Grocery</a></li>
+              <li><a href="../products/Products.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Beverages</a></li>
+              <li><a href="../products/Products.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Functional Food Ingredients</a></li>
+              <li><a href="../products/Products.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Processed Food</a></li>
+              <li><a href="../products/Products.html" class="font-body text-body-sm text-on-primary/85 hover:text-on-primary" data-design-text-token="body-sm">Specialty Ingredients</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase tracking-widest text-secondary" data-design-text-token="label-md">Trade Desk</span>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-on-primary/85">
+              <li data-design-text-token="body-sm">[Global Headquarters Address]</li>
+              <li data-design-text-token="body-sm">[trade@vamiimports-placeholder.com]</li>
+              <li data-design-text-token="body-sm">[+00 (0) 000 000 000]</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-12 pt-6 border-t border-on-primary/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span class="font-body text-body-sm text-on-primary/70" data-design-text-token="body-sm">© 2026 Vamiimports. All rights reserved.</span>
+          <span class="font-body text-body-sm text-on-primary/70" data-design-text-token="body-sm">B2B Import &amp; International Food Trading</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          const isHidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
