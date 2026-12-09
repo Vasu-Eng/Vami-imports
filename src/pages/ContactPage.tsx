@@ -8,6 +8,15 @@ interface ContactPageProps {
   initialProductNote?: string;
 }
 
+const CATEGORY_LABELS: Record<string, string> = {
+  'food-grocery': 'Food & Grocery',
+  beverages: 'Beverages',
+  'functional-ingredients': 'Functional Food Ingredients',
+  'processed-food': 'Processed Food',
+  'specialty-ingredients': 'Specialty Ingredients',
+  'bulk-ingredients': 'Bulk Food Ingredients',
+};
+
 const CATEGORY_OPTION_MAP: Record<Exclude<ProductCategoryId, 'all'>, string> = {
   'food-grocery': 'food-grocery',
   beverages: 'beverages',
@@ -79,7 +88,8 @@ export function ContactPage({ initialCategory, initialProductNote }: ContactPage
     }
 
     const referenceCode = `VM-${String(Date.now()).slice(-6)}`;
-    const subject = `New Business Inquiry ${referenceCode} – ${companyName.trim()} (${category})`;
+    const categoryLabel = CATEGORY_LABELS[category] ?? category;
+    const subject = `New Business Inquiry ${referenceCode} – ${companyName.trim()} (${categoryLabel})`;
 
     setIsSubmitting(true);
     const fields: Record<string, string> = {
@@ -92,7 +102,7 @@ export function ContactPage({ initialCategory, initialProductNote }: ContactPage
       Company: companyName.trim(),
       email: trimmedEmail,
       Phone: trimmedPhone,
-      Category: category,
+      Category: categoryLabel,
       Requirements: details.trim(),
     };
     const postForm = document.createElement('form');
