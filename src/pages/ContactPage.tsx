@@ -106,7 +106,7 @@ export function ContactPage({ initialCategory, initialProductNote }: ContactPage
                 <MapPin className="w-5 h-5 text-secondary mt-0.5 shrink-0" aria-hidden="true" />
                 <div className="flex flex-col gap-1">
                   <span className="font-label text-label-md text-secondary uppercase tracking-wider">
-                    Global Headquarters
+                    Registered Office
                   </span>
                   <span className="font-body text-body-md text-on-primary/90">
                     {CORPORATE_CONTACT.headquarters}
@@ -243,7 +243,7 @@ export function ContactPage({ initialCategory, initialProductNote }: ContactPage
                     inputMode="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+31 10 808 4290"
+                    placeholder="+91 98765 43210"
                     className="w-full pl-11 pr-4 py-3 rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
                   />
                 </div>
