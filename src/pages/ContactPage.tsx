@@ -38,7 +38,16 @@ export function ContactPage({ initialCategory, initialProductNote }: ContactPage
     }
   }, [initialCategory, initialProductNote]);
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const sentRef = params.get('sent');
+    if (sentRef && /^VM-\d{6}$/.test(sentRef)) {
+      setSubmittedRef(sentRef);
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  }, []);
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormError(null);
     if (isSubmitting) return;
@@ -73,43 +82,32 @@ export function ContactPage({ initialCategory, initialProductNote }: ContactPage
     const subject = `New Business Inquiry ${referenceCode} – ${companyName.trim()} (${category})`;
 
     setIsSubmitting(true);
-    try {
-      const res = await fetch(`https://formsubmit.co/ajax/${CORPORATE_CONTACT.email}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: subject,
-          _template: 'table',
-          _captcha: 'false',
-          Reference: referenceCode,
-          Name: fullName.trim(),
-          Company: companyName.trim(),
-          email: trimmedEmail,
-          Phone: trimmedPhone,
-          Category: category,
-          Requirements: details.trim(),
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) !== 'true') {
-        throw new Error(data.message || 'Submission failed');
-      }
-    } catch {
-      setFormError(
-        `We couldn't send your inquiry right now. Please email ${CORPORATE_CONTACT.email} or call ${CORPORATE_CONTACT.phone}.`,
-      );
-      setIsSubmitting(false);
-      return;
-    }
-
-    setIsSubmitting(false);
-    setSubmittedRef(referenceCode);
-    setFullName('');
-    setCompanyName('');
-    setEmail('');
-    setPhone('');
-    setCategory('');
-    setDetails('');
+    const fields: Record<string, string> = {
+      _subject: subject,
+      _template: 'table',
+      _captcha: 'false',
+      _next: `${window.location.origin}/contact?sent=${referenceCode}`,
+      Reference: referenceCode,
+      Name: fullName.trim(),
+      Company: companyName.trim(),
+      email: trimmedEmail,
+      Phone: trimmedPhone,
+      Category: category,
+      Requirements: details.trim(),
+    };
+    const postForm = document.createElement('form');
+    postForm.method = 'POST';
+    postForm.action = `https://formsubmit.co/${CORPORATE_CONTACT.email}`;
+    postForm.style.display = 'none';
+    Object.entries(fields).forEach(([name, value]) => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      input.value = value;
+      postForm.appendChild(input);
+    });
+    document.body.appendChild(postForm);
+    postForm.submit();
   };
 
   return (
