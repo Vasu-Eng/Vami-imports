@@ -54,6 +54,10 @@ export function ContactPage({ initialCategory, initialProductNote }: ContactPage
       setSubmittedRef(sentRef);
       window.history.replaceState({}, '', window.location.pathname);
     }
+    // If the visitor comes back with the browser's Back button, don't leave the button stuck on "Sending…".
+    const resetOnShow = () => setIsSubmitting(false);
+    window.addEventListener('pageshow', resetOnShow);
+    return () => window.removeEventListener('pageshow', resetOnShow);
   }, []);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -118,6 +122,11 @@ export function ContactPage({ initialCategory, initialProductNote }: ContactPage
     });
     document.body.appendChild(postForm);
     postForm.submit();
+    // Safety net: if the page hasn't moved on after 15s, re-enable the button.
+    window.setTimeout(() => {
+      setIsSubmitting(false);
+      postForm.remove();
+    }, 15000);
   };
 
   return (
