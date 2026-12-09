@@ -68,6 +68,17 @@ export function ContactPage({ initialCategory, initialProductNote }: ContactPage
     }
 
     const referenceCode = `VM-${String(Date.now()).slice(-6)}`;
+    const subject = `Business inquiry ${referenceCode} – ${companyName.trim()}`;
+    const body = [
+      `Name: ${fullName.trim()}`,
+      `Company: ${companyName.trim()}`,
+      `Email: ${trimmedEmail}`,
+      `Phone: ${trimmedPhone}`,
+      `Category: ${category}`,
+      '',
+      details.trim(),
+    ].join('\n');
+    window.location.href = `mailto:${CORPORATE_CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSubmittedRef(referenceCode);
     setFullName('');
     setCompanyName('');
@@ -169,9 +180,13 @@ export function ContactPage({ initialCategory, initialProductNote }: ContactPage
               >
                 <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                 <p className="font-body text-body-md">
-                  Thank you. Your business inquiry (Ref.{' '}
-                  <span className="font-semibold tabular-nums">{submittedRef}</span>) has been recorded for
-                  our trade desk team.
+                  Your email app has opened with inquiry{' '}
+                  <span className="font-semibold tabular-nums">{submittedRef}</span> ready to send — press Send
+                  there to reach our trade desk. If nothing opened, email us at{' '}
+                  <a className="underline" href={`mailto:${CORPORATE_CONTACT.email}`}>
+                    {CORPORATE_CONTACT.email}
+                  </a>{' '}
+                  or call {CORPORATE_CONTACT.phone}.
                 </p>
               </div>
             )}
