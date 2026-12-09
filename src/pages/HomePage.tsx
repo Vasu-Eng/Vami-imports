@@ -9,6 +9,15 @@ import {
 } from 'lucide-react';
 import { AppRoute, ProductCategoryId } from '../types';
 import { GENERATED_IMAGES, HOME_CATEGORIES, SOURCING_NODES } from '../data/catalog';
+import { WORLD_DOTS_PATH } from '../data/worldDots';
+
+const SOURCING_ROUTES: [string, string][] = [
+  ['americas-north', 'europe-med'],
+  ['americas-south', 'africa-east'],
+  ['europe-med', 'asia-east'],
+  ['africa-east', 'asia-east'],
+  ['asia-east', 'oceania'],
+];
 import { EditorialPlate, ResilientImage } from '../components/EditorialPlates';
 
 interface HomePageProps {
@@ -277,23 +286,27 @@ export function HomePage({ onNavigate }: HomePageProps) {
               aria-label="Stylized world map illustrating international sourcing and distribution corridors"
             >
               <rect width="1000" height="460" fill="#FFFFFF" />
-              {/* Simplified Continental Silhouettes */}
-              <g fill="#EDF2ED" stroke="#DFE4DF" strokeWidth="1">
-                <path d="M90,75 L240,65 L295,120 L255,195 L205,220 L165,190 L110,150 Z" />
-                <path d="M225,245 L300,245 L345,305 L305,405 L260,420 L235,340 Z" />
-                <path d="M445,75 L560,65 L595,120 L545,160 L465,155 L440,120 Z" />
-                <path d="M460,175 L570,175 L615,245 L575,355 L520,375 L475,295 L445,230 Z" />
-                <path d="M580,70 L835,75 L885,155 L825,235 L735,250 L655,225 L595,165 Z" />
-                <path d="M775,295 L875,295 L905,360 L840,390 L775,355 Z" />
-              </g>
+              {/* Dotted World Map */}
+              <path
+                d={WORLD_DOTS_PATH}
+                fill="none"
+                stroke="#D5DED7"
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
 
-              {/* Trade Corridor Arcs */}
+              {/* Trade Corridor Arcs (drawn node to node) */}
               <g fill="none" stroke="#C6A66B" strokeWidth="1.75" strokeDasharray="5 4">
-                <path d="M205,155 Q340,70 495,125" />
-                <path d="M285,300 Q395,215 515,225" />
-                <path d="M515,125 Q635,85 745,160" />
-                <path d="M535,245 Q665,245 765,175" />
-                <path d="M765,175 Q835,235 835,330" />
+                {SOURCING_ROUTES.map(([fromId, toId]) => {
+                  const a = SOURCING_NODES.find((n) => n.id === fromId)!;
+                  const b = SOURCING_NODES.find((n) => n.id === toId)!;
+                  const steep = Math.abs(b.cy - a.cy) > Math.abs(b.cx - a.cx);
+                  const mx = steep ? Math.max(a.cx, b.cx) + 30 : (a.cx + b.cx) / 2;
+                  const my = steep
+                    ? (a.cy + b.cy) / 2
+                    : Math.min(a.cy, b.cy) - Math.abs(b.cx - a.cx) * 0.18 - 20;
+                  return <path key={`${fromId}-${toId}`} d={`M${a.cx},${a.cy} Q${mx},${my} ${b.cx},${b.cy}`} />;
+                })}
               </g>
 
               {/* Interactive Sourcing & Distribution Nodes */}
