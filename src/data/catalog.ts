@@ -200,8 +200,8 @@ export const SOURCING_NODES: SourcingCorridorNode[] = [
 ];
 
 export const CORPORATE_CONTACT = {
-  headquarters: 'Waalhaven Oostzijde 142, 3087 BM Rotterdam',
-  email: 'trade@vamiimports.com',
-  phone: '+31 10 808 4290',
-  hours: 'Monday – Friday, 09:00 – 18:00 CET',
+  headquarters: 'Paarth Enterprises (Regd. Office), Parikh Chal, Railway Station Road, Mandsaur',
+  email: 'trade@vamiimports.co.in',
+  phone: '+91 79871 82311',
+  hours: 'Monday – Saturday, 10:00 – 19:00 IST',
 };
