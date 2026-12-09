@@ -25,6 +25,7 @@ export function ContactPage({ initialCategory, initialProductNote }: ContactPage
   const [details, setDetails] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (initialCategory && initialCategory !== 'all') {
@@ -37,9 +38,10 @@ export function ContactPage({ initialCategory, initialProductNote }: ContactPage
     }
   }, [initialCategory, initialProductNote]);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormError(null);
+    if (isSubmitting) return;
 
     const trimmedEmail = email.trim();
     const trimmedPhone = phone.trim();
@@ -68,17 +70,39 @@ export function ContactPage({ initialCategory, initialProductNote }: ContactPage
     }
 
     const referenceCode = `VM-${String(Date.now()).slice(-6)}`;
-    const subject = `Business inquiry ${referenceCode} – ${companyName.trim()}`;
-    const body = [
-      `Name: ${fullName.trim()}`,
-      `Company: ${companyName.trim()}`,
-      `Email: ${trimmedEmail}`,
-      `Phone: ${trimmedPhone}`,
-      `Category: ${category}`,
-      '',
-      details.trim(),
-    ].join('\n');
-    window.location.href = `mailto:${CORPORATE_CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const subject = `New Business Inquiry ${referenceCode} – ${companyName.trim()} (${category})`;
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${CORPORATE_CONTACT.email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: subject,
+          _template: 'table',
+          _captcha: 'false',
+          Reference: referenceCode,
+          Name: fullName.trim(),
+          Company: companyName.trim(),
+          email: trimmedEmail,
+          Phone: trimmedPhone,
+          Category: category,
+          Requirements: details.trim(),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== 'true') {
+        throw new Error(data.message || 'Submission failed');
+      }
+    } catch {
+      setFormError(
+        `We couldn't send your inquiry right now. Please email ${CORPORATE_CONTACT.email} or call ${CORPORATE_CONTACT.phone}.`,
+      );
+      setIsSubmitting(false);
+      return;
+    }
+
+    setIsSubmitting(false);
     setSubmittedRef(referenceCode);
     setFullName('');
     setCompanyName('');
@@ -180,13 +204,9 @@ export function ContactPage({ initialCategory, initialProductNote }: ContactPage
               >
                 <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                 <p className="font-body text-body-md">
-                  Your email app has opened with inquiry{' '}
-                  <span className="font-semibold tabular-nums">{submittedRef}</span> ready to send — press Send
-                  there to reach our trade desk. If nothing opened, email us at{' '}
-                  <a className="underline" href={`mailto:${CORPORATE_CONTACT.email}`}>
-                    {CORPORATE_CONTACT.email}
-                  </a>{' '}
-                  or call {CORPORATE_CONTACT.phone}.
+                  Thank you — inquiry{' '}
+                  <span className="font-semibold tabular-nums">{submittedRef}</span> has been sent to our trade
+                  desk. We'll get back to you within one business day.
                 </p>
               </div>
             )}
@@ -299,9 +319,10 @@ export function ContactPage({ initialCategory, initialProductNote }: ContactPage
               <div className="sm:col-span-2 pt-2">
                 <button
                   type="submit"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-3.5 rounded-sm bg-primary text-on-primary font-label text-label-lg transition-colors duration-150 hover:bg-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary whitespace-nowrap cursor-pointer"
+                  disabled={isSubmitting}
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-3.5 rounded-sm bg-primary text-on-primary font-label text-label-lg transition-colors duration-150 hover:bg-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary whitespace-nowrap cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                 >
-                  Submit Business Inquiry
+                  {isSubmitting ? 'Sending…' : 'Submit Business Inquiry'}
                 </button>
               </div>
             </form>
